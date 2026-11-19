@@ -81,7 +81,8 @@
                                 </StackPanel>
                             </ToolTip>
                         </Border.ToolTip>
-                        <Image Source="{DynamicResource icon.question-circle}"
+                        <Image x:Name="Icon"
+                               Source="{DynamicResource icon.help}"
                                Width="14"
                                Height="14"/>
                     </Border>
@@ -92,6 +93,12 @@
                             <Setter Property="Foreground" Value="{DynamicResource Theme.ToolTip.Text.Secondary}"/>
                         </Style>
                     </ControlTemplate.Resources>
+                    <ControlTemplate.Triggers>
+                        <!-- Icon: darker while the mouse is over it -->
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Icon" Property="Source" Value="{DynamicResource icon.help-hover}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>

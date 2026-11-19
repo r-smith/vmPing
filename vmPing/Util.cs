@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Windows;
@@ -40,6 +41,19 @@ namespace vmPing
             return Regex.IsMatch(htmlColor, "^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$");
         }
 
+        private const int MaxFileNameLength = 100;
+
+        // Device names Windows reserves. A file can't be named one of these, even with an extension.
+        private static readonly HashSet<string> s_reservedFileNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "CON", "PRN", "AUX", "NUL",
+            "COM0", "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9",
+            "LPT0", "LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9"
+        };
+
+        // Makes text safe to use as a file name, without the extension. Characters Windows doesn't
+        // allow become underscores, a reserved name such as CON gets an underscore in front, and
+        // long text is cut short. Returns an empty string for blank text.
         public static string GetSafeFilename(string filename)
         {
             if (string.IsNullOrWhiteSpace(filename))
@@ -47,10 +61,27 @@ namespace vmPing
                 return string.Empty;
             }
 
-            // Manually check for invalid characters. The .NET Path.GetInvalidFileNameChars()
-            // function is missing several invalid filename characters.
-            char[] invalidCharacters = { '<', '>', ':', '"', '/', '\\', '|', '?', '*' };
-            return string.Join("_", filename.Split(invalidCharacters));
+            string safeName = filename.Trim();
+            if (safeName.Length > MaxFileNameLength)
+            {
+                safeName = safeName.Substring(0, MaxFileNameLength).TrimEnd();
+            }
+
+            // The list has < > : " / \ | ? * and the control characters, such as tab.
+            foreach (char c in Path.GetInvalidFileNameChars())
+            {
+                safeName = safeName.Replace(c, '_');
+            }
+
+            // Windows goes by the part before the first dot, so "con.txt" and "con .txt" are reserved too.
+            int dotIndex = safeName.IndexOf('.');
+            string baseName = dotIndex < 0 ? safeName : safeName.Substring(0, dotIndex).TrimEnd();
+            if (s_reservedFileNames.Contains(baseName))
+            {
+                safeName = "_" + safeName;
+            }
+
+            return safeName;
         }
 
         // Centers a window over the main window without making it an owned window.

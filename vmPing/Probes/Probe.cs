@@ -18,6 +18,7 @@ namespace vmPing.Probes
         public static StatusHistoryWindow StatusHistoryWindow;
 
         private static readonly object s_statusLogFileLock = new object();
+        private static readonly object s_outputLogFileLock = new object();
 
         private static long s_activeCount;
         public static long ActiveCount

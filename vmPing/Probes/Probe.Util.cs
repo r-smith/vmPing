@@ -165,11 +165,21 @@ namespace vmPing.Probes
                 return;
             }
 
-            string logPath = Path.Combine(ApplicationOptions.LogFolder, $"{Util.GetSafeFilename(Hostname)}.txt");
+            // The log is named after the label or alias, or after the host when there's neither.
+            string filename = Util.GetSafeFilename(DisplayAlias);
+            if (filename.Length == 0)
+            {
+                filename = Util.GetSafeFilename(Hostname);
+            }
+            string logPath = Path.Combine(ApplicationOptions.LogFolder, filename + ".txt");
 
             try
             {
-                File.AppendAllText(logPath, message.Insert(1, $"{DateTime.Now.ToShortDateString()} ") + Environment.NewLine);
+                // Probes with the same name share a log file, and can write to it from different threads at the same time.
+                lock (s_outputLogFileLock)
+                {
+                    File.AppendAllText(logPath, message.Insert(1, $"{DateTime.Now.ToShortDateString()} ") + Environment.NewLine);
+                }
             }
             catch (Exception ex)
             {

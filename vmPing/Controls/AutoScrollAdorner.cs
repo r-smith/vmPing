@@ -1,7 +1,11 @@
-﻿using System.Windows;
+﻿using System;
+using System.Windows;
+using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
+using vmPing.Converters;
+using vmPing.Probes;
 
 namespace vmPing.Controls
 {
@@ -9,57 +13,93 @@ namespace vmPing.Controls
     // Clicking it is handled by the output box, which scrolls to the bottom.
     internal class AutoScrollAdorner : Adorner
     {
-        public static readonly DependencyProperty FillProperty = DependencyProperty.Register(
-            nameof(Fill), typeof(Brush), typeof(AutoScrollAdorner),
+        private const double Radius = 9.0;
+        private const double RingThickness = 2.0;
+
+        public static readonly DependencyProperty ProbeBackgroundProperty = DependencyProperty.Register(
+            nameof(ProbeBackground), typeof(Brush), typeof(AutoScrollAdorner),
             new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender));
 
-        private static readonly Pen s_outlinePen = CreatePen(Color.FromArgb(0xcc, 0xff, 0xff, 0xff), 1.0);
-        private static readonly Pen s_arrowPen = CreatePen(Colors.White, 1.0);
+        private static readonly Geometry s_chevronGeometry = CreateChevronGeometry();
+        private static readonly Pen s_blackChevronPen = CreateChevronPen(Brushes.Black);
+        private static readonly Pen s_whiteChevronPen = CreateChevronPen(Brushes.White);
 
-        public AutoScrollAdorner(UIElement adornedElement)
-            : base(adornedElement)
+        public AutoScrollAdorner(ProbeOutputBox outputBox)
+            : base(outputBox)
         {
             Cursor = Cursors.Hand;
 
-            // The badge takes the theme's accent color, and follows it when the theme changes.
-            SetResourceReference(FillProperty, "Theme.Accent");
+            // The probe's background color, which follows the probe's status and the theme.
+            SetBinding(ProbeBackgroundProperty, new Binding($"{nameof(ProbeOutputBox.Probe)}.{nameof(Probe.Status)}")
+            {
+                Source = outputBox,
+                Converter = new ProbeStatusToBackgroundBrushConverter()
+            });
         }
 
-        public Brush Fill
+        public Brush ProbeBackground
         {
-            get => (Brush)GetValue(FillProperty);
-            set => SetValue(FillProperty, value);
+            get => (Brush)GetValue(ProbeBackgroundProperty);
+            set => SetValue(ProbeBackgroundProperty, value);
         }
 
         protected override void OnRender(DrawingContext drawingContext)
         {
-            const double Radius = 9.0;
-            // The half pixels put the arrow's 1px stem on a whole pixel, so it stays sharp.
-            const double RightOffset = 28.5;
-            const double BottomOffset = 11.5;
-            Point center = new Point(
+            // Whole pixels, so the chevron's 2px lines line up with the screen's pixels and stay sharp.
+            const double RightOffset = 28.0;
+            const double BottomOffset = 11.0;
+
+            drawingContext.PushTransform(new TranslateTransform(
                 AdornedElement.RenderSize.Width - RightOffset,
-                AdornedElement.RenderSize.Height - BottomOffset);
+                AdornedElement.RenderSize.Height - BottomOffset));
 
-            // Circle, with the outline just outside it
-            drawingContext.DrawEllipse(Fill, null, center, Radius, Radius);
-            drawingContext.DrawEllipse(null, s_outlinePen, center, Radius + 0.5, Radius + 0.5);
+            // Ring in the probe's color: it can't be seen over empty space, but keeps text away from the badge.
+            Point center = new Point(0.0, 0.0);
+            drawingContext.DrawEllipse(ProbeBackground, null, center, Radius + RingThickness, Radius + RingThickness);
 
-            // Down arrow
-            Point tip = new Point(center.X, center.Y + 4.0);
-            drawingContext.DrawLine(s_arrowPen, new Point(center.X, center.Y - 4.5), tip);
-            drawingContext.DrawLine(s_arrowPen, new Point(center.X - 3.5, center.Y + 0.5), tip);
-            drawingContext.DrawLine(s_arrowPen, new Point(center.X + 3.5, center.Y + 0.5), tip);
+            // Circle and down chevron: black, or white on a probe too dark for black.
+            bool isBlack = !(ProbeBackground is SolidColorBrush brush && IsTooDarkForBlack(brush.Color));
+            drawingContext.DrawEllipse(isBlack ? Brushes.Black : Brushes.White, null, center, Radius, Radius);
+            drawingContext.DrawGeometry(null, isBlack ? s_whiteChevronPen : s_blackChevronPen, s_chevronGeometry);
 
+            drawingContext.Pop();
             base.OnRender(drawingContext);
         }
 
-        private static Pen CreatePen(Color color, double thickness)
+        // Uses relative luminance, from the WCAG contrast formula. Below 0.1, black has less than
+        // the 3:1 contrast WCAG asks for in icons, so white is used instead.
+        private static bool IsTooDarkForBlack(Color color)
         {
-            Pen pen = new Pen(new SolidColorBrush(color), thickness)
+            double luminance = 0.2126 * ToLinear(color.R) + 0.7152 * ToLinear(color.G) + 0.0722 * ToLinear(color.B);
+            return luminance < 0.1;
+        }
+
+        private static double ToLinear(byte channel)
+        {
+            double value = channel / 255.0;
+            return value <= 0.03928 ? value / 12.92 : Math.Pow((value + 0.055) / 1.055, 2.4);
+        }
+
+        private static Geometry CreateChevronGeometry()
+        {
+            StreamGeometry chevron = new StreamGeometry();
+            using (StreamGeometryContext context = chevron.Open())
             {
-                StartLineCap = PenLineCap.Round,
-                EndLineCap = PenLineCap.Round
+                context.BeginFigure(new Point(-4.0, -2.0), false, false);
+                context.LineTo(new Point(0.0, 2.0), true, false);
+                context.LineTo(new Point(4.0, -2.0), true, false);
+            }
+            chevron.Freeze();
+            return chevron;
+        }
+
+        private static Pen CreateChevronPen(Brush brush)
+        {
+            Pen pen = new Pen(brush, 2.0)
+            {
+                StartLineCap = PenLineCap.Square,
+                EndLineCap = PenLineCap.Square,
+                LineJoin = PenLineJoin.Miter
             };
             pen.Freeze();
             return pen;

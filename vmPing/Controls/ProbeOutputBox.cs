@@ -154,7 +154,7 @@ namespace vmPing.Controls
         // Shows a badge while there is output below the visible area.
         private void UpdateAdorner()
         {
-            const double MinimumAdornerHeight = 21.0;
+            const double MinimumAdornerHeight = 22.0;
 
             AdornerLayer layer = AdornerLayer.GetAdornerLayer(this);
             if (layer == null)

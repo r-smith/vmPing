@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Windows;
@@ -249,7 +248,7 @@ namespace vmPing.Views
                 exportDialog.OverwritePrompt = true;
                 exportDialog.AddExtension = true;
                 exportDialog.Filter = ThemeFileFilter;
-                exportDialog.FileName = ToFileName(name) + ".xml";
+                exportDialog.FileName = Util.GetSafeFilename(name) + ".xml";
                 if (exportDialog.ShowDialog() != System.Windows.Forms.DialogResult.OK)
                 {
                     return;
@@ -275,16 +274,6 @@ namespace vmPing.Views
                     ShowError($"The theme couldn't be exported. {ex.Message}", null);
                 }
             }
-        }
-
-        // A theme name as a file name: characters Windows doesn't allow become underscores.
-        private static string ToFileName(string name)
-        {
-            foreach (char c in Path.GetInvalidFileNameChars())
-            {
-                name = name.Replace(c, '_');
-            }
-            return name;
         }
 
         private void OK_Click(object sender, RoutedEventArgs e)

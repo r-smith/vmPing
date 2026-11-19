@@ -718,11 +718,38 @@ namespace vmPing.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Pinging.
+        ///   Looks up a localized string similar to Resolving {0}:.
+        /// </summary>
+        public static string Probe_StartDnsLookup {
+            get {
+                return ResourceManager.GetString("Probe_StartDnsLookup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pinging {0}:.
         /// </summary>
         public static string Probe_StartPing {
             get {
                 return ResourceManager.GetString("Probe_StartPing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pinging {0} on port {1}:.
+        /// </summary>
+        public static string Probe_StartTcpPing {
+            get {
+                return ResourceManager.GetString("Probe_StartTcpPing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tracing route to {0}:.
+        /// </summary>
+        public static string Probe_StartTraceroute {
+            get {
+                return ResourceManager.GetString("Probe_StartTraceroute", resourceCulture);
             }
         }
         

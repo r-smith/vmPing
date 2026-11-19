@@ -4,6 +4,7 @@ using System.Net.NetworkInformation;
 using System.Threading;
 using System.Threading.Tasks;
 using vmPing.Configuration;
+using vmPing.Properties;
 
 namespace vmPing.Probes
 {
@@ -15,7 +16,7 @@ namespace vmPing.Probes
             ClearHistory();
             Status = ProbeStatus.Tool;
 
-            AddHistory($"[\u2022] Tracing route to {Hostname}:");
+            AddHistory("*** " + string.Format(Strings.Probe_StartTraceroute, GetDisplayName(Hostname)));
             if (await IsHostInvalid(Hostname, cancellationToken))
             {
                 if (cancellationToken.IsCancellationRequested)

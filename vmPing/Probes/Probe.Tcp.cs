@@ -29,7 +29,7 @@ namespace vmPing.Probes
                 return;
             }
 
-            AddHistory($"*** Pinging {GetDisplayName(host)} on port {portnumber}:");
+            AddHistory("*** " + string.Format(Strings.Probe_StartTcpPing, GetDisplayName(host), portnumber));
 
             // Check whether a hostname or an IP address was provided.  If hostname, resolve and print IP.
             if (await IsHostInvalid(host, cancellationToken))

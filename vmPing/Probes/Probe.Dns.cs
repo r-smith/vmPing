@@ -2,6 +2,7 @@
 using System.Net;
 using System.Threading;
 using System.Threading.Tasks;
+using vmPing.Properties;
 
 namespace vmPing.Probes
 {
@@ -15,7 +16,7 @@ namespace vmPing.Probes
 
             try
             {
-                AddHistory($"[\u2022] Resolving {Hostname}:{Environment.NewLine}");
+                AddHistory("*** " + string.Format(Strings.Probe_StartDnsLookup, GetDisplayName(Hostname)) + Environment.NewLine);
                 switch (Uri.CheckHostName(Hostname))
                 {
                     case UriHostNameType.IPv4:

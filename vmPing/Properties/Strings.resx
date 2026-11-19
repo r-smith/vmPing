@@ -341,8 +341,21 @@
   <data name="Probe_Reply" xml:space="preserve">
     <value>Reply from</value>
   </data>
+  <data name="Probe_StartDnsLookup" xml:space="preserve">
+    <value>Resolving {0}:</value>
+    <comment>First line of a DNS lookup. {0} is the host, with its label in front if it has one.</comment>
+  </data>
   <data name="Probe_StartPing" xml:space="preserve">
-    <value>Pinging</value>
+    <value>Pinging {0}:</value>
+    <comment>First line of a ping. {0} is the host, with its label in front if it has one.</comment>
+  </data>
+  <data name="Probe_StartTcpPing" xml:space="preserve">
+    <value>Pinging {0} on port {1}:</value>
+    <comment>First line of a TCP port ping. {0} is the host, with its label in front if it has one. {1} is the port number.</comment>
+  </data>
+  <data name="Probe_StartTraceroute" xml:space="preserve">
+    <value>Tracing route to {0}:</value>
+    <comment>First line of a traceroute. {0} is the host, with its label in front if it has one.</comment>
   </data>
   <data name="Probe_Stat_Lost" xml:space="preserve">
     <value>Lost:</value>

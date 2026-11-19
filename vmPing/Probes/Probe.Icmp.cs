@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using vmPing.Configuration;
+using vmPing.Properties;
 
 namespace vmPing.Probes
 {
@@ -12,7 +13,7 @@ namespace vmPing.Probes
     {
         private async Task PerformIcmpProbe(CancellationToken cancellationToken)
         {
-            AddHistory($"*** Pinging {GetDisplayName(Hostname)}:");
+            AddHistory("*** " + string.Format(Strings.Probe_StartPing, GetDisplayName(Hostname)));
 
             if (await IsHostInvalid(Hostname, cancellationToken))
             {

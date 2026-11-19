@@ -317,6 +317,22 @@
   <data name="Notification_WhenMinimized" xml:space="preserve">
     <value>When minimized</value>
   </data>
+  <data name="Probe_DnsFailed" xml:space="preserve">
+    <value>Failed</value>
+    <comment>Status bar when a DNS lookup fails. The error is shown in the output.</comment>
+  </data>
+  <data name="Probe_DnsResolved" xml:space="preserve">
+    <value>Resolved</value>
+    <comment>Status bar when a DNS lookup succeeds.</comment>
+  </data>
+  <data name="Probe_DnsRunning" xml:space="preserve">
+    <value>Resolving...</value>
+    <comment>Status bar while a DNS lookup runs.</comment>
+  </data>
+  <data name="Probe_DnsStopped" xml:space="preserve">
+    <value>Stopped</value>
+    <comment>Status bar when a DNS lookup is stopped.</comment>
+  </data>
   <data name="Probe_Error" xml:space="preserve">
     <value>Error:</value>
   </data>
@@ -369,8 +385,28 @@
   <data name="Probe_Timeout" xml:space="preserve">
     <value>Request timed out.</value>
   </data>
+  <data name="Probe_TraceComplete" xml:space="preserve">
+    <value>Hops: {0}   Complete</value>
+    <comment>Status bar when a traceroute reaches the host. {0} is the number of hops.</comment>
+  </data>
+  <data name="Probe_TraceFailed" xml:space="preserve">
+    <value>Hops: {0}   Failed</value>
+    <comment>Status bar when a traceroute fails with an error, which is shown in the output. {0} is the number of hops so far.</comment>
+  </data>
+  <data name="Probe_TraceNotReached" xml:space="preserve">
+    <value>Hops: {0}   Host not reached</value>
+    <comment>Status bar when a traceroute reaches the hop limit without reaching the host. {0} is the number of hops.</comment>
+  </data>
+  <data name="Probe_TraceRunning" xml:space="preserve">
+    <value>Hops: {0}   Tracing...</value>
+    <comment>Status bar while a traceroute runs. {0} is the number of hops so far.</comment>
+  </data>
+  <data name="Probe_TraceStopped" xml:space="preserve">
+    <value>Hops: {0}   Stopped</value>
+    <comment>Status bar when a traceroute is stopped. {0} is the number of hops so far.</comment>
+  </data>
   <data name="Probe_UnableToResolve" xml:space="preserve">
-    <value>Unable to resolve hostname.</value>
+    <value>Unable to resolve hostname</value>
   </data>
   <data name="Probe_Unreachable" xml:space="preserve">
     <value>Reply  [Unreachable]</value>

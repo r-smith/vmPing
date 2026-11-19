@@ -183,6 +183,9 @@ namespace vmPing.Converters
                 case ProbeStatus.LatencyHigh:
                 case ProbeStatus.Indeterminate:
                     return ProbeBrushHelper.FromColorString(colors.StatisticsIndeterminate);
+                case ProbeStatus.Tool:
+                    // Traceroute and DNS have no status bar color of their own, so they use their text color.
+                    return ProbeBrushHelper.FromColorString(colors.ForegroundTool);
                 default:
                     return ProbeBrushHelper.FromColorString(colors.StatisticsInactive);
             }

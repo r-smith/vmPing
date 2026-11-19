@@ -542,6 +542,33 @@
                                     </c:FirstFitPanel>
                                 </DockPanel>
 
+                                <!-- Traceroute and DNS status -->
+                                <Border DockPanel.Dock="Bottom"
+                                        Background="{DynamicResource Theme.Probe.StatusBar.Background}">
+                                    <Border.Style>
+                                        <Style TargetType="{x:Type Border}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Type}" Value="Ping">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding ToolStatus}" Value="">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding IsComment}" Value="True">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <TextBlock Text="{Binding ToolStatus}"
+                                               Margin="6,2,6,3"
+                                               FontFamily="Segoe UI"
+                                               FontSize="12"
+                                               FontWeight="Bold"
+                                               TextTrimming="CharacterEllipsis"
+                                               Foreground="{Binding Status, Converter={StaticResource ProbeStatusToStatisticsBrushConverter}}"/>
+                                </Border>
+
                                 <!-- Output, or a comment in its place -->
                                 <Grid>
                                     <!-- Ping history -->

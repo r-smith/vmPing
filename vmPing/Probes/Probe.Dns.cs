@@ -13,6 +13,7 @@ namespace vmPing.Probes
             IsActive = true;
             ClearHistory();
             Status = ProbeStatus.Tool;
+            ToolStatus = Strings.Probe_DnsRunning;
 
             try
             {
@@ -41,17 +42,25 @@ namespace vmPing.Probes
                     default:
                         throw new Exception();
                 }
-                AddHistory($"{Environment.NewLine}{Environment.NewLine}\u2605 Done");
+
+                ToolStatus = Strings.Probe_DnsResolved;
             }
             catch
             {
-                if (!cancellationToken.IsCancellationRequested)
+                if (cancellationToken.IsCancellationRequested)
                 {
-                    AddHistory($"{Environment.NewLine}\u2605 Unable to resolve hostname");
+                    ToolStatus = Strings.Probe_DnsStopped;
+                }
+                else
+                {
+                    // The error goes in the output. The status bar only says the lookup failed.
+                    AddHistory(Strings.Probe_UnableToResolve);
+                    ToolStatus = Strings.Probe_DnsFailed;
                 }
             }
             finally
             {
+                AddHistory(string.Empty);
                 IsActive = false;
             }
         }

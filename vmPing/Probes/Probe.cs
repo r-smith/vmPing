@@ -55,8 +55,24 @@ namespace vmPing.Probes
                     // Output, statistics and status from the old type don't apply to the new one.
                     ClearHistory();
                     Statistics.Reset();
+                    ToolStatus = string.Empty;
                     Status = ProbeStatus.Inactive;
 
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        // The status bar line for traceroute and DNS probes, like "Hops: 7   Tracing...". Empty until one runs.
+        private string _toolStatus = string.Empty;
+        public string ToolStatus
+        {
+            get => _toolStatus;
+            set
+            {
+                if (value != _toolStatus)
+                {
+                    _toolStatus = value;
                     OnPropertyChanged();
                 }
             }

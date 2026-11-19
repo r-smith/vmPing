@@ -646,6 +646,42 @@ namespace vmPing.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Failed.
+        /// </summary>
+        public static string Probe_DnsFailed {
+            get {
+                return ResourceManager.GetString("Probe_DnsFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Resolved.
+        /// </summary>
+        public static string Probe_DnsResolved {
+            get {
+                return ResourceManager.GetString("Probe_DnsResolved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Resolving....
+        /// </summary>
+        public static string Probe_DnsRunning {
+            get {
+                return ResourceManager.GetString("Probe_DnsRunning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stopped.
+        /// </summary>
+        public static string Probe_DnsStopped {
+            get {
+                return ResourceManager.GetString("Probe_DnsStopped", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Error:.
         /// </summary>
         public static string Probe_Error {
@@ -790,7 +826,52 @@ namespace vmPing.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Unable to resolve hostname..
+        ///   Looks up a localized string similar to Hops: {0}   Complete.
+        /// </summary>
+        public static string Probe_TraceComplete {
+            get {
+                return ResourceManager.GetString("Probe_TraceComplete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hops: {0}   Failed.
+        /// </summary>
+        public static string Probe_TraceFailed {
+            get {
+                return ResourceManager.GetString("Probe_TraceFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hops: {0}   Host not reached.
+        /// </summary>
+        public static string Probe_TraceNotReached {
+            get {
+                return ResourceManager.GetString("Probe_TraceNotReached", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hops: {0}   Tracing....
+        /// </summary>
+        public static string Probe_TraceRunning {
+            get {
+                return ResourceManager.GetString("Probe_TraceRunning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hops: {0}   Stopped.
+        /// </summary>
+        public static string Probe_TraceStopped {
+            get {
+                return ResourceManager.GetString("Probe_TraceStopped", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unable to resolve hostname.
         /// </summary>
         public static string Probe_UnableToResolve {
             get {
